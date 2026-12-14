@@ -27,6 +27,12 @@ class ReducedAnkleActuator(DelayedPDActuator):
         self.transmission = AnkleTransmission(
             self._num_envs, device=self._device, dt=cfg.physics_dt,
             effort=cfg.motor_effort, speed=cfg.motor_speed, power=cfg.motor_power)
+        policy = getattr(cfg, "failure_policy", None) or "abort"
+        if policy not in ("abort", "reset_env"):
+            raise ValueError(f"Unknown ankle failure policy: {policy}")
+        if policy == "reset_env":
+            from legged_lab.assets.bsrl_ankle_faults import AnkleFaultTracker
+            self.transmission.fault_tracker = AnkleFaultTracker(self.transmission.ratio)
 
     def reset(self, env_ids):
         super().reset(env_ids)
@@ -58,6 +64,7 @@ class ReducedAnkleActuatorCfg(DelayedPDActuatorCfg):
     motor_effort: float = BSRL_SMALL_MOTOR_PEAK_TORQUE
     motor_speed: float = BSRL_SMALL_MOTOR_PEAK_SPEED
     motor_power: float = BSRL_SMALL_MOTOR_PEAK_POWER
+    failure_policy: str = "abort"
 
 
 class ReducedAnkleArticulation(Articulation):
@@ -102,7 +109,8 @@ class ReducedAnkleArticulation(Articulation):
                   f"motor_peak_Nm={torque:.6f} motor_power_peak_W={power:.6f} "
                   f"motor_speed_peak_rad_s={speed:.6f} joint_peak_Nm={joint:.6f} "
                   f"invalid={invalid:.0f} nonfinite={nonfinite:.0f}", flush=True)
-            if invalid or nonfinite or torque > tr.effort + .001 or power > tr.power + .01:
+            fatal_geometry = invalid and tr.fault_tracker is None
+            if fatal_geometry or nonfinite or torque > tr.effort + .001 or power > tr.power + .01:
                 raise RuntimeError("Reduced ankle transmission audit failed (only this run stops).")
             self._transmission_audit.zero_()
 

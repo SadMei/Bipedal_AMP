@@ -1,0 +1,14 @@
+{
+  "checkpoint": "/root/autodl-tmp/Bipedal_AMP/logs/rsl_rl/bsrl_amp/2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z/model_24000.pt",
+  "checkpoint_sha256": "40b6a0a80077e66dd0d58190b6c76c3ee2d6c4cf1d1f16471bd6456a49c6f8e5",
+  "iteration": "24000",
+  "run": "2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z",
+  "env_sha256": "3c0900aeaf71acce487827e655b0a13d6bdde013e45884964ebaecc39d95d158",
+  "agent_sha256": "be6b1f53ce573c40eaea88f39849b0ec16e21a4528b90ac97c10bea522461bb5",
+  "critic_total_dim": "350",
+  "policy_input": "240D term-major 5-step history; no actor heading; no estimator",
+  "onnx_sha256": "7d302690e3356870acf9ca938cdbf803f702a6cdd43298ef3f2ca9bc4d2bd92b",
+  "synthetic_samples": 64,
+  "max_abs_error": 2.6226043701171875e-06,
+  "strict_full_state_load": true
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "Bipedal_AMP",
+  "condition": "bsrl_r2_scheme_c_dr_localreset",
+  "source_run": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-08_02-02-09_r2_scheme_c_dr_localreset_30000_20261208",
+  "iteration": 29999,
+  "status": "completed_30000",
+  "directory": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset",
+  "training_source": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-08_02-02-09_r2_scheme_c_dr_localreset_30000_20261208/model_29999.pt",
+  "export_kind": "latent",
+  "onnx_validation": {
+    "inputs": {
+      "obs": [
+        1,
+        480
+      ]
+    },
+    "outputs": {
+      "actions": [
+        1,
+        12
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 5.9604644775390625e-06
+  },
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 13380334,
+      "sha256": "d9d4d4a840eb7efe5331db0fc31f5fd02b01ab21f8e2210641e02525f1e5682f"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/model_29999.pt",
+      "role": "training_checkpoint",
+      "size_bytes": 53220277,
+      "sha256": "8d7dd545127f506b6ed26dbe775a4cd15b2336badbc5d2e968e269b494ae19ab"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/policy.pt",
+      "role": "actor_torchscript",
+      "size_bytes": 13401072,
+      "sha256": "0a8d86f1a0028e01fa2981d0aa665276f0d4b368b7ff8babe2d9633b64f59c55"
+    }
+  ]
+}

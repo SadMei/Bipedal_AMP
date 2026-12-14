@@ -93,6 +93,11 @@ def restore_templates(saved_env, saved_agent, version):
             HeadingReferenceVelocityCommand, heading_frame_error, heading_frame_lin_vel_xy, heading_frame_lin_vel_xy_exp)
         cfg, agent = BSRLAmpEnvCfg(), BSRLRslRlOnPolicyRunnerAmpCfg()
         cfg.scene.robot = with_reduced_ankles(BSRL_CFG, physics_dt=saved_env["sim"]["dt"])
+        if saved_env["scene"]["robot"]["actuators"]["parallel_ankles"].get("inertia_model") == "reference_diagonal":
+            # Typed templates for the opt-in Scheme C profile. The saved config
+            # remains authoritative; historical R2/serial playback is unchanged.
+            from bsrl_r2_calibrated import configure
+            configure(cfg, agent)
         cfg.commands.base_velocity.class_type = HeadingReferenceVelocityCommand
         cfg.rewards.heading_frame_lin_vel_xy_exp = RewardTermCfg(
             func=heading_frame_lin_vel_xy_exp, weight=1.0, params={"command_name": "base_velocity", "std": 0.4})
@@ -195,7 +200,8 @@ def record(args, version, app):
     for value in loaded["model_state_dict"].values():
         if not torch.isfinite(value).all():
             raise ValueError("Nonfinite checkpoint")
-    contract = export_checkpoint(checkpoint, output / "export")
+    # Keep one flat experiment folder: videos, exports, traces and reports.
+    contract = export_checkpoint(checkpoint, output)
     dump_yaml(str(output / "effective_env.yaml"), cfg)
     dump_yaml(str(output / "saved_agent.yaml"), agent_cfg)
     shutil.copy2(__file__, output / "record_latent.py")
@@ -214,7 +220,7 @@ def record(args, version, app):
             raise RuntimeError("Unexpected actual observation/action dimensions")
         options = ort.SessionOptions()
         options.intra_op_num_threads = options.inter_op_num_threads = 1
-        engine = ort.InferenceSession(str(output / "export/policy.onnx"), options, providers=["CPUExecutionProvider"])
+        engine = ort.InferenceSession(str(output / "policy.onnx"), options, providers=["CPUExecutionProvider"])
         input_name = engine.get_inputs()[0].name
         robot = env.scene["robot"]
         action_term = env.action_manager.get_term("joint_pos")
@@ -305,6 +311,13 @@ def record(args, version, app):
             env.command_manager.get_term("base_velocity").vel_command_b.copy_(cmd_tensor)
             with torch.inference_mode():
                 new_obs, _, terminated, truncated, _ = env.step(torch.from_numpy(actions).to(env.device))
+            # Continuous playback disables automatic episode resets, so a
+            # training reset_env fault must stop playback instead of leaving
+            # quarantined ankles silently disabled for the remaining video.
+            tracker = robot.actuators["parallel_ankles"].transmission.fault_tracker
+            if tracker is not None and tracker.pending.any().item():
+                tracker.write_first(output)
+                raise RuntimeError("Analytical ankle failure during continuous recording; first input saved")
             if bool((terminated | truncated).any()):
                 raise RuntimeError("Unexpected automatic reset during continuous recording")
             obs = TensorDict(new_obs, batch_size=[1])

@@ -1,5 +1,8 @@
 # 🤖 Legged Lab
 
+最新模型（2026-12-14）：[按训练条件分别保存的 ONNX／PT 与下载说明](checkpoints/README.md)。权重使用 Git LFS；各条件只发布最新保存点，历史 G1 与 BSRL 结果分别标注。
+
+
 [![IsaacSim](https://img.shields.io/badge/IsaacSim-5.1.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/index.html)
 [![Isaac Lab](https://img.shields.io/badge/IsaacLab-2.3.1-silver)](https://isaac-sim.github.io/IsaacLab/v2.3.1/index.html)
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://docs.python.org/3/whatsnew/3.11.html)
@@ -92,6 +95,75 @@ The launchers also accept `g1` (the default robot). Converted LAFAN files are
 read from `../datasets/lafan1/amp/{bsrl_12dof,g1_29dof}`. Set `LAFAN_DATASET_ROOT`
 to change the shared LAFAN root, or `LEGGED_LAB_MOTION_DIR` to select an exact
 AMP motion directory containing its `manifest.json` and `.pkl` files.
+
+### Independent BSRL R2 calibration experiment (2026-12-06)
+
+`scripts/rsl_rl/train_r2_calibrated.sh` starts a fresh, separate experiment:
+
+```bash
+scripts/rsl_rl/train_r2_calibrated.sh --run_name r2_scheme_c_UNIQUE \
+  --num_envs 1024 --max_iterations 30000 --save_interval 2000
+```
+
+The hardware map, corrected by the user on **2026-12-07**, is **Z90 for hip
+pitch/roll and knee pitch; Z70 for hip yaw and the two ankle motors**. This
+matches the original asset map. Calibration inertia, friction and
+torque/speed/power envelopes follow each motor's assignment.
+The December 6 run used the superseded assignment (hip yaw Z90, knee Z70)
+and stopped after iteration 2073; its last saved checkpoint is iteration 2000.
+That run's frozen configs and checkpoints are retained as historical artifacts.
+After the correction and configuration validation, the user requested a fresh
+30,000-update run on December 7. The new `r2_scheme_c_correctmap_lafan_30000_20261207`
+run uses the original motor assignment and does not load the superseded weights.
+Scheme C output-shaft `(Jout, Coulomb, viscous)` values are Z70
+`(0.00846365, 0.492394, 0.01677001)` and Z90
+`(0.02844967, 0.891132, 0.11444466)` in kg·m², N·m and N·m·s/rad.
+No additional sqrt(2), reduction ratio or efficiency scaling is applied.
+
+The profile reconstructs the documented R2 PD, scale 0.1, 20% default resets,
+pushes, transmission randomization, latent actor and task/style blend 0.6.
+**Historical frozen R2 YAML/checkpoints and ACCAD34 are absent on this server.**
+Available LAFAN40 is used, without ACCAD's direction-labelled reference
+selection. Remaining settings come from the checked-in AMP defaults. The
+saved `provenance.json` lists these differences; this is not an exact historical
+R2 reproduction or a single-variable comparison against the missing run.
+
+Friction is a passive `-c*tanh(velocity/0.1)-b*velocity` torque after motor
+saturation/response, with native joint friction disabled to avoid duplication.
+The 0.1 rad/s regularization is a numerical choice, not an identified stiction
+parameter. Ankles apply this loss in motor coordinates and map through the
+current plant Jacobian. To retain the R2 serial skeleton, ankle inertia uses
+the **constant diagonal of `J_ref.T diag(Jout) J_ref` at pitch=-0.2, roll=0**,
+approximately 0.01695/0.00193 kg·m² for pitch/roll. This omits configuration
+variation and off-diagonal inertia; it is not full closed-link dynamics.
+From December 8, output-shaft inertia, Coulomb friction and viscous friction
+each receive independent uniform **0.8–1.2 times the identified value** draws
+per environment/motor at startup. Draws persist across episode resets. This
+reuses the original relative armature range as an engineering uncertainty
+band; it is not a measured confidence interval. The old absolute joint-friction
+range is not directly transplanted into the motor torque model. Ankle motor
+inertias are randomized before reference-Jacobian projection, including the
+transmission ratio, without a second joint-coordinate inertia randomization.
+The frozen December 6/7 runs retain their original fixed-friction behavior.
+
+Runtime audits read back actual PhysX armatures, native friction, motor
+assignment and gains. Existing AMP/Mimic runs are not modified. New outputs
+are under `logs/rsl_rl/bsrl_amp_r2_calibrated/`; saved environment and agent YAML,
+source snapshots, TensorBoard and runtime audit accompany the checkpoints.
+The recorder `scripts/rsl_rl/record_latent.py` restores this typed calibration
+profile from its saved YAML. Checkpoint writes stop before disk space falls
+below 384 MiB, retaining previous checkpoints.
+The new calibration profile latches finite geometric ankle failures until the
+next control boundary, then terminates and resets only the affected episodes
+through the normal termination manager. Both ankles of an affected environment
+are quarantined for the remaining substeps. `first_ankle_fault.json` and `.pt`
+capture the first invalid input (q, dq, requested torque, Jacobian, reason and
+transmission parameters), before masking or reset. Numerical NaN/Inf and motor
+torque/power envelope violations remain fatal. Analytic validity thresholds
+are unchanged; this does not introduce explicit closed-chain dynamics.
+On a fatal runtime exception, `failure_state.pt` and `failure.json` additionally
+capture the exception-time state. Failed training is not automatically restarted.
+Historical profiles retain their saved failure policy.
 
 ### 1. Prepare Motion Data
 

@@ -1,0 +1,41 @@
+{
+  "repo": "Bipedal_AMP",
+  "condition": "bsrl_lafan_serial_mlp_20261120",
+  "source_run": "logs/rsl_rl/bsrl_amp/2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z",
+  "iteration": 24000,
+  "status": "interrupted_at_24000",
+  "directory": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120",
+  "training_source": "logs/rsl_rl/bsrl_amp/2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z/model_24000.pt",
+  "export_kind": "ordinary",
+  "onnx_validation": {
+    "inputs": {
+      "obs": [
+        1,
+        240
+      ]
+    },
+    "outputs": {
+      "actions": [
+        1,
+        12
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 2.6226043701171875e-06
+  },
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 1158492,
+      "sha256": "7d302690e3356870acf9ca938cdbf803f702a6cdd43298ef3f2ca9bc4d2bd92b"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120/model_24000.pt",
+      "role": "training_checkpoint",
+      "size_bytes": 15862299,
+      "sha256": "40b6a0a80077e66dd0d58190b6c76c3ee2d6c4cf1d1f16471bd6456a49c6f8e5"
+    }
+  ]
+}

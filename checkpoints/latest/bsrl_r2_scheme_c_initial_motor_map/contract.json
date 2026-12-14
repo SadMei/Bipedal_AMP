@@ -1,0 +1,21 @@
+{
+  "checkpoint": "/root/autodl-tmp/Bipedal_AMP/logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-06_23-49-57_r2_scheme_c_lafan_30000_20261206/model_2000.pt",
+  "checkpoint_sha256": "abce78a69a416f6ca457773da6b0cf70d2ae9c5f8f70021d347e3bcc82e4bc26",
+  "input_dim": 480,
+  "output_dim": 12,
+  "history_length": 10,
+  "frame_dim": 48,
+  "layout": "term-major, chronological oldest-first within each term",
+  "terms": {
+    "base_ang_vel": 3,
+    "root_local_rot_tan_norm": 6,
+    "velocity_commands": 3,
+    "joint_pos": 12,
+    "joint_vel": 12,
+    "actions": 12
+  },
+  "normalization": "embedded and frozen",
+  "latent_inference": "deterministic mean",
+  "onnx_max_absolute_error": 4.76837158203125e-06,
+  "actor_parameters": 3342880
+}

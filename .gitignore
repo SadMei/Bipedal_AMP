@@ -19,10 +19,8 @@
 
 # Outputs
 **/runs/*
-# Keep deployment exports while excluding checkpoints and all other run data.
+# Publish selected exports under checkpoints/latest; historical tracked exports remain.
 **/logs/**
-!**/logs/**/
-!**/logs/**/*.onnx
 # Local environment smoke tests are not deployment releases.
 **/*_environment_smoke_*/
 **/recordings/*
@@ -32,6 +30,9 @@
 **/wandb/*
 **/.neptune/*
 **/*.pt
+**/*.onnx
+!checkpoints/latest/**/*.pt
+!checkpoints/latest/**/*.onnx
 **/*.log
 docker/artifacts/
 *.tmp

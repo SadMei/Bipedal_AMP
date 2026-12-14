@@ -35,6 +35,7 @@ class AnkleTransmission:
         self.requested_motor_torque = torch.zeros_like(self.ratio)
         self.valid = torch.ones(shape[:-1], device=device, dtype=torch.bool)
         self.joint_torque = torch.zeros_like(self.ratio)
+        self.fault_tracker = None  # opt-in; historical transmission behavior is retained
 
     def randomize(self, env_ids=None, ratio_range=(1., 1.), strength_range=(1., 1.),
                   response_time_range=(0., 0.)):
@@ -63,6 +64,8 @@ class AnkleTransmission:
                       self.joint_torque):
             value[rows] = 0.
         self.valid[rows] = True
+        if self.fault_tracker is not None:
+            self.fault_tracker.reset(env_ids)
 
     def compute(self, q, dq, requested_joint_torque):
         motor, reachable = self.geometry.inverse_kinematics(q)
@@ -70,10 +73,15 @@ class AnkleTransmission:
         requested_motor, invertible = motor_torque_from_joint(nominal_jac, requested_joint_torque)
         self.valid = (reachable & invertible & torch.isfinite(q).all(-1)
                       & torch.isfinite(dq).all(-1) & torch.isfinite(requested_joint_torque).all(-1))
-        # Never inject NaN into PhysX while the per-rollout audit is collecting
-        # a failure. Invalid geometry is reported and stops this run, not hidden.
-        jac = torch.where(self.valid[..., None, None], nominal_jac, 0.) * self.ratio.unsqueeze(-1)
-        self.requested_motor_torque = torch.where(self.valid.unsqueeze(-1), requested_motor, 0.)
+        active = self.valid
+        if self.fault_tracker is not None:
+            self.fault_tracker.observe(q, dq, requested_joint_torque, motor, nominal_jac,
+                                       reachable, invertible, self)
+            # Quarantine both ankles of this environment until its episode resets,
+            # even if a later substep happens to return inside the valid workspace.
+            active = active & ~self.fault_tracker.pending.any(-1, keepdim=True)
+        jac = torch.where(active[..., None, None], nominal_jac, 0.) * self.ratio.unsqueeze(-1)
+        self.requested_motor_torque = torch.where(active.unsqueeze(-1), requested_motor, 0.)
         self.motor_velocity = matvec2(jac, torch.nan_to_num(dq))
         goal = limit_motor_torque(
             self.requested_motor_torque * self.strength, self.motor_velocity,
@@ -84,6 +92,6 @@ class AnkleTransmission:
         self.motor_torque = limit_motor_torque(
             filtered, self.motor_velocity, self.effort * self.strength,
             self.speed, self.power * self.strength)
-        self.motor_torque = torch.where(self.valid.unsqueeze(-1), self.motor_torque, 0.)
+        self.motor_torque = torch.where(active.unsqueeze(-1), self.motor_torque, 0.)
         self.joint_torque = matvec2(jac.transpose(-1, -2), self.motor_torque)
         return self.joint_torque

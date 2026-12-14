@@ -1,0 +1,685 @@
+{
+  "published_at": "2026-12-14",
+  "selection": "Latest available saved checkpoint for each distinct training condition; never select globally by file modification time.",
+  "scope": "Formal runs and already published historical configurations. Environment installation/workload smoke runs excluded.",
+  "storage": "Git LFS; git lfs install && git lfs pull",
+  "conditions": [
+    {
+      "repo": "Bipedal_AMP",
+      "condition": "bsrl_lafan_serial_mlp_20261120",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z",
+      "iteration": 24000,
+      "status": "interrupted_at_24000",
+      "directory": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120",
+      "training_source": "logs/rsl_rl/bsrl_amp/2026-11-20_22-29-52_lafan_bsrl_30000_tmux_20261120T142940Z/model_24000.pt",
+      "export_kind": "ordinary",
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true,
+        "torch_max_abs_error": 2.6226043701171875e-06
+      },
+      "artifacts": [
+        {
+          "path": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1158492,
+          "sha256": "7d302690e3356870acf9ca938cdbf803f702a6cdd43298ef3f2ca9bc4d2bd92b"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_lafan_serial_mlp_20261120/model_24000.pt",
+          "role": "training_checkpoint",
+          "size_bytes": 15862299,
+          "sha256": "40b6a0a80077e66dd0d58190b6c76c3ee2d6c4cf1d1f16471bd6456a49c6f8e5"
+        }
+      ]
+    },
+    {
+      "repo": "Bipedal_AMP",
+      "condition": "bsrl_r2_scheme_c_initial_motor_map",
+      "source_run": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-06_23-49-57_r2_scheme_c_lafan_30000_20261206",
+      "iteration": 2000,
+      "status": "failed_ankle_check_wrong_motor_map",
+      "directory": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map",
+      "training_source": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-06_23-49-57_r2_scheme_c_lafan_30000_20261206/model_2000.pt",
+      "export_kind": "latent",
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            480
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true,
+        "torch_max_abs_error": 4.76837158203125e-06
+      },
+      "artifacts": [
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 13380317,
+          "sha256": "f0b9f81cf20a75927098b3b8a4779169a8931fd9f50f7ff31258a7f8564da91d"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/model_2000.pt",
+          "role": "training_checkpoint",
+          "size_bytes": 53220096,
+          "sha256": "abce78a69a416f6ca457773da6b0cf70d2ae9c5f8f70021d347e3bcc82e4bc26"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/policy.pt",
+          "role": "actor_torchscript",
+          "size_bytes": 13400904,
+          "sha256": "1f0be3332316ce2c392f9660e7e8082e6934640189e7341970755f7d6c49ac05"
+        }
+      ]
+    },
+    {
+      "repo": "Bipedal_AMP",
+      "condition": "bsrl_r2_scheme_c_correct_motor_map",
+      "source_run": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-07_15-57-59_r2_scheme_c_correctmap_lafan_30000_20261207",
+      "iteration": 2000,
+      "status": "failed_ankle_check",
+      "directory": "checkpoints/latest/bsrl_r2_scheme_c_correct_motor_map",
+      "training_source": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-07_15-57-59_r2_scheme_c_correctmap_lafan_30000_20261207/model_2000.pt",
+      "export_kind": "latent",
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            480
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true,
+        "torch_max_abs_error": 3.337860107421875e-06
+      },
+      "artifacts": [
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_correct_motor_map/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 13380339,
+          "sha256": "d25b963fdb587a04219d61abecbb1e33602f8c9f42db2cc80413c24d442080fb"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_correct_motor_map/model_2000.pt",
+          "role": "training_checkpoint",
+          "size_bytes": 53220096,
+          "sha256": "1f7e49366a226365726b9b92b016bfffbd689fe2871a3163ba6361298fd6c477"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_correct_motor_map/policy.pt",
+          "role": "actor_torchscript",
+          "size_bytes": 13400904,
+          "sha256": "a7a9b098a695d3191402d5892a0d5f80c2dc8fdd873132bf957d63bb36fcabff"
+        }
+      ]
+    },
+    {
+      "repo": "Bipedal_AMP",
+      "condition": "bsrl_r2_scheme_c_dr_localreset",
+      "source_run": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-08_02-02-09_r2_scheme_c_dr_localreset_30000_20261208",
+      "iteration": 29999,
+      "status": "completed_30000",
+      "directory": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset",
+      "training_source": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-08_02-02-09_r2_scheme_c_dr_localreset_30000_20261208/model_29999.pt",
+      "export_kind": "latent",
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            480
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true,
+        "torch_max_abs_error": 5.9604644775390625e-06
+      },
+      "artifacts": [
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 13380334,
+          "sha256": "d9d4d4a840eb7efe5331db0fc31f5fd02b01ab21f8e2210641e02525f1e5682f"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/model_29999.pt",
+          "role": "training_checkpoint",
+          "size_bytes": 53220277,
+          "sha256": "8d7dd545127f506b6ed26dbe775a4cd15b2336badbc5d2e968e269b494ae19ab"
+        },
+        {
+          "path": "checkpoints/latest/bsrl_r2_scheme_c_dr_localreset/policy.pt",
+          "role": "actor_torchscript",
+          "size_bytes": 13401072,
+          "sha256": "0a8d86f1a0028e01fa2981d0aa665276f0d4b368b7ff8babe2d9633b64f59c55"
+        }
+      ]
+    },
+    {
+      "condition": "2026-08-21_16-32-18_formal_run1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-21_16-32-18_formal_run1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-21_16-32-18_formal_run1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1219351,
+          "sha256": "d97cb1e013a554ddd574996a24a664f0796275f646cf7c0e82517b5b6e46b96a"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            270
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-22_16-36-36_motor_limits_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-22_16-36-36_motor_limits_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-22_16-36-36_motor_limits_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1219351,
+          "sha256": "04ace293bb993b9c8683520b8e7eeefe20568fabb3e5fd4bd2f9a8cd056619e0"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            270
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-24_00-16-13_no_actor_feet_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-24_00-16-13_no_actor_feet_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-24_00-16-13_no_actor_feet_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1157911,
+          "sha256": "9e3250a93e315cea2e291b3724f04326e8d25fea1b8eb02a45f8a0a3212da878"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-27_14-01-56_no_actor_feet_noheading_formal2_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-27_14-01-56_no_actor_feet_noheading_formal2_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-27_14-01-56_no_actor_feet_noheading_formal2_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1157911,
+          "sha256": "59aeba50148e861d48417de11b69d161dca03cbdb7667b9e0e018d8114ec2e3a"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-28_01-43-09_no_actor_feet_noheading_estimator_criticpriv8_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-28_01-43-09_no_actor_feet_noheading_estimator_criticpriv8_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-28_01-43-09_no_actor_feet_noheading_estimator_criticpriv8_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1565311,
+          "sha256": "bbe56c5ec845da02090f1abd6890a534068f457a7faaa6b61dbe02971bdda927"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-31_21-51-17_lafan1_newurdf_estimator_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-31_21-51-17_lafan1_newurdf_estimator_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-31_21-51-17_lafan1_newurdf_estimator_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1565311,
+          "sha256": "d608079735d43335553a904c311fcaabf6da6da0dceb4c8e7a087c36959a9288"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-08-31_21-52-19_lafan1_newurdf_noestimator_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-08-31_21-52-19_lafan1_newurdf_noestimator_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-08-31_21-52-19_lafan1_newurdf_noestimator_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1157911,
+          "sha256": "9a99757c898a0847fbb46dff11a248dbdbda1a033b3760140cdfad937b733e93"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-01_15-52-09_rewardpriv_estimator4d_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-01_15-52-09_rewardpriv_estimator4d_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-01_15-52-09_rewardpriv_estimator4d_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1552562,
+          "sha256": "e6a43a01227d409e15318642deeda4bd14d7dfac5ed8304334712c78239b8ec9"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-01_15-54-13_lafan1_newurdf_estimator4d_resume7000_to30000",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-01_15-54-13_lafan1_newurdf_estimator4d_resume7000_to30000/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-01_15-54-13_lafan1_newurdf_estimator4d_resume7000_to30000/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1552562,
+          "sha256": "d0c2d4ed90c9088b476a496db8deed917f42dfc5d2da656b31e4a0ad5ef83d36"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-01_17-34-09_pd_hip150_knee200_ankle100_estimator4d_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-01_17-34-09_pd_hip150_knee200_ankle100_estimator4d_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-01_17-34-09_pd_hip150_knee200_ankle100_estimator4d_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1552562,
+          "sha256": "ccb1a19b9fe029330f72f00e2134ca6aeca102e9327f11d279c3260dbcd71426"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-02_11-10-01_pd_hip150_knee200_ankle100_noestimator_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-02_11-10-01_pd_hip150_knee200_ankle100_noestimator_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-02_11-10-01_pd_hip150_knee200_ankle100_noestimator_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1157911,
+          "sha256": "1024c02a637c0e3d4f96fe4835e01df9ba6fc9b19fe95cb68fca50a65f842caa"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-07_14-49-15_noestimator_mirror01_friction0515_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-07_14-49-15_noestimator_mirror01_friction0515_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": null,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-07_14-49-15_noestimator_mirror01_friction0515_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1157911,
+          "sha256": "75302f98c9f6701f36f0db3667c56b6d0865a6b3fb399c3ef5cdbc23077872ac"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-14_17-51-40_pd_hip150_knee200_kd2_ankle100kd1_noestimator_mirror01_formal1_8192",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-14_17-51-40_pd_hip150_knee200_kd2_ankle100kd1_noestimator_mirror01_formal1_8192/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": "29999",
+      "training_checkpoint_available": false,
+      "iteration_verified": true,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-14_17-51-40_pd_hip150_knee200_kd2_ankle100kd1_noestimator_mirror01_formal1_8192/exported/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 1158355,
+          "sha256": "8d4ebb8caf7175c377e1a94160fdb9e4dccdff96b7e1621f393d14df9395a295"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            240
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-17_18-15-38_accad34_latent20_nomirror_smoke512",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-17_18-15-38_accad34_latent20_nomirror_smoke512/exported_latent/model_2",
+      "status": "historical_smoke_only",
+      "iteration": 2,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-17_18-15-38_accad34_latent20_nomirror_smoke512/exported_latent/model_2/policy.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 13379982,
+          "sha256": "054598a426a045e4ba0bbac242afdfb6c9d9144ba9130b36e13f22b93d94e0e0"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            480
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    },
+    {
+      "condition": "2026-09-19_02-30-51_accad34_latent_scale01_anklefixed_nomirror_noest_40000it_8192_formal_20260919",
+      "source_run": "logs/rsl_rl/bsrl_amp/2026-09-19_02-30-51_accad34_latent_scale01_anklefixed_nomirror_noest_40000it_8192_formal_20260919/exported",
+      "status": "historical_onnx_only_latest_available",
+      "iteration": 30200,
+      "training_checkpoint_available": false,
+      "iteration_verified": false,
+      "artifacts": [
+        {
+          "path": "logs/rsl_rl/bsrl_amp/2026-09-19_02-30-51_accad34_latent_scale01_anklefixed_nomirror_noest_40000it_8192_formal_20260919/exported/policy_model_30200.onnx",
+          "role": "actor_onnx",
+          "size_bytes": 13380387,
+          "sha256": "a5284f6a931d0f446a9341a4f68b1470f16338da1be21a3f440b4b7543f2c020"
+        }
+      ],
+      "onnx_validation": {
+        "inputs": {
+          "obs": [
+            1,
+            480
+          ]
+        },
+        "outputs": {
+          "actions": [
+            1,
+            12
+          ]
+        },
+        "onnx_checker": true,
+        "finite_inference": true
+      },
+      "note": "Retained existing historical condition. Missing source PT/config prevents re-export or a stronger latest-iteration claim."
+    }
+  ]
+}

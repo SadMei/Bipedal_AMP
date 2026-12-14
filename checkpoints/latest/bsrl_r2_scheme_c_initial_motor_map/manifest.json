@@ -1,0 +1,47 @@
+{
+  "repo": "Bipedal_AMP",
+  "condition": "bsrl_r2_scheme_c_initial_motor_map",
+  "source_run": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-06_23-49-57_r2_scheme_c_lafan_30000_20261206",
+  "iteration": 2000,
+  "status": "failed_ankle_check_wrong_motor_map",
+  "directory": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map",
+  "training_source": "logs/rsl_rl/bsrl_amp_r2_calibrated/2026-12-06_23-49-57_r2_scheme_c_lafan_30000_20261206/model_2000.pt",
+  "export_kind": "latent",
+  "onnx_validation": {
+    "inputs": {
+      "obs": [
+        1,
+        480
+      ]
+    },
+    "outputs": {
+      "actions": [
+        1,
+        12
+      ]
+    },
+    "onnx_checker": true,
+    "finite_inference": true,
+    "torch_max_abs_error": 4.76837158203125e-06
+  },
+  "artifacts": [
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/policy.onnx",
+      "role": "actor_onnx",
+      "size_bytes": 13380317,
+      "sha256": "f0b9f81cf20a75927098b3b8a4779169a8931fd9f50f7ff31258a7f8564da91d"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/model_2000.pt",
+      "role": "training_checkpoint",
+      "size_bytes": 53220096,
+      "sha256": "abce78a69a416f6ca457773da6b0cf70d2ae9c5f8f70021d347e3bcc82e4bc26"
+    },
+    {
+      "path": "checkpoints/latest/bsrl_r2_scheme_c_initial_motor_map/policy.pt",
+      "role": "actor_torchscript",
+      "size_bytes": 13400904,
+      "sha256": "1f0be3332316ce2c392f9660e7e8082e6934640189e7341970755f7d6c49ac05"
+    }
+  ]
+}
